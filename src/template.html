@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship</title>
+  </head>
+  <body>
+    <header>
+      <h1>Battleship</h1>
+    </header>
+
+    <main>
+      <section class="panel" aria-live="polite">
+        <p id="status" class="status"></p>
+        <p id="last-move" class="last-move"></p>
+
+        <div id="placement-controls" class="controls">
+          <button type="button" id="rotate">Rotate (horizontal)</button>
+          <button type="button" id="random">Random placement</button>
+          <button type="button" id="clear">Clear board</button>
+          <button type="button" id="start" class="primary">Start game</button>
+        </div>
+
+        <button type="button" id="new-game" class="primary" hidden>New game</button>
+      </section>
+
+      <div class="boards">
+        <section class="board-area">
+          <h2>Your fleet</h2>
+          <div id="player-board" class="board"></div>
+          <ul id="player-fleet" class="fleet"></ul>
+        </section>
+
+        <section class="board-area">
+          <h2>Enemy waters</h2>
+          <div id="enemy-board" class="board enemy"></div>
+          <ul id="enemy-fleet" class="fleet"></ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

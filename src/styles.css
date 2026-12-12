@@ -1,0 +1,242 @@
+:root {
+  --cell: clamp(26px, 7.4vw, 36px);
+  --sea: #12365c;
+  --sea-light: #1d4f80;
+  --grid-line: #2b5f93;
+  --ship: #94a3b8;
+  --hit: #f97316;
+  --sunk: #b91c1c;
+  --text: #e2e8f0;
+  --accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #071426, #0c2440);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+header {
+  padding: 20px 16px 0;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ===== Messages and buttons ===== */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.status {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.last-move {
+  min-height: 1.2em;
+  margin: 0;
+  color: #93c5fd;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.controls[hidden],
+#new-game[hidden] {
+  display: none;
+}
+
+.controls button,
+#new-game {
+  padding: 8px 16px;
+  border: 1px solid var(--grid-line);
+  border-radius: 6px;
+  background-color: var(--sea);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.controls button:hover,
+#new-game:hover {
+  background-color: var(--sea-light);
+}
+
+button.primary {
+  border-color: var(--accent);
+  background-color: #0369a1;
+  font-weight: bold;
+}
+
+button.primary:disabled {
+  border-color: var(--grid-line);
+  background-color: var(--sea);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Boards ===== */
+.boards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.board-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 22px repeat(10, var(--cell));
+  grid-template-rows: 22px repeat(10, var(--cell));
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7aa7d6;
+  font-size: 12px;
+}
+
+.cell {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--grid-line);
+  border-radius: 0;
+  background-color: var(--sea);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.enemy .cell:not(:disabled) {
+  cursor: crosshair;
+}
+
+.enemy .cell:not(:disabled):hover {
+  background-color: var(--sea-light);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+body[data-phase="placing"] #player-board .cell {
+  cursor: pointer;
+}
+
+.cell.ship {
+  background-color: var(--ship);
+}
+
+.cell.preview {
+  background-color: rgba(74, 222, 128, 0.7);
+}
+
+.cell.preview-invalid {
+  background-color: rgba(248, 113, 113, 0.7);
+}
+
+/* A miss shows a small white dot */
+.cell.miss::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  transform: translate(-50%, -50%);
+}
+
+/* A hit shows a cross */
+.cell.hit,
+.cell.sunk {
+  background-color: var(--hit);
+}
+
+.cell.sunk {
+  background-color: var(--sunk);
+}
+
+.cell.hit::after,
+.cell.sunk::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: calc(var(--cell) * 0.55);
+  font-weight: bold;
+}
+
+/* ===== Fleet lists ===== */
+.fleet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: calc(22px + var(--cell) * 10);
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fleet li {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--sea);
+  font-size: 13px;
+}
+
+.fleet li.not-placed {
+  opacity: 0.45;
+}
+
+.fleet li.sunk {
+  background-color: var(--sunk);
+  text-decoration: line-through;
+}
